@@ -2,7 +2,8 @@
 # Requisitos: pip install -r requirements.txt -r requirements-dev.txt
 $ErrorActionPreference = "Stop"
 Set-Location (Split-Path $PSScriptRoot -Parent)
-python src\studio_icon.py
+# Los iconos (web\assets\icon.ico/png) ya vienen hechos y con el zoom ajustado a mano:
+# no se regeneran aquí, porque src\studio_icon.py los pisaría con la versión sin zoom.
 python -m PyInstaller --noconfirm --clean --onefile --noconsole --name RevienDocker --icon web\assets\icon.ico `
     --paths src --manifest tools\app.manifest `
     --add-data "web\index.html;web" --add-data "web\studio.css;web" --add-data "web\studio.js;web" --add-data "web\studio_icons.js;web" `

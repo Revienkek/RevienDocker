@@ -256,9 +256,9 @@ const RECIPES = [
 ];
 const withSpeed = (a, s) => ({ ...a, speed: speedApplies(a) ? s : 1 });
 const TEMPLATES = [
-  { name: "OBS Studio", exes: ["obs64.exe"], desc: "Escenas, fuente «Fondo negro» y volumen del micro",
+  { name: "OBS Studio", exes: ["obs64.exe"], desc: "Escenas con teclas y rueda, fuente «Fondo negro» y mute del micro",
     actions: () => ({ KEY_1: O("next_scene"), KEY_2: O("prev_scene"), KEY_3: O("toggle_source", "Fondo negro"),
-      KNOB_CCW: O("volume_down", "Mic/Aux", 2), KNOB_CW: O("volume_up", "Mic/Aux", 2), KNOB_PRESS: O("toggle_mute", "Mic/Aux") }) },
+      KNOB_CCW: O("prev_scene"), KNOB_CW: O("next_scene"), KNOB_PRESS: O("toggle_mute", "Mic/Aux") }) },
   { name: "Navegador", exes: ["chrome.exe", "msedge.exe", "firefox.exe", "brave.exe"], desc: "Pestañas, reabrir y zoom con la rueda",
     actions: () => ({ KEY_1: K(3, kc("Tab")), KEY_2: K(1, kc("Tab")), KEY_3: K(3, kc("KeyT")),
       KNOB_CCW: Ms(1, 0, -1), KNOB_CW: Ms(1, 0, 1), KNOB_PRESS: K(1, kc("Digit0")) }) },
@@ -974,9 +974,9 @@ const PRESETS = [
     actions: () => ({ KEY_1: K(1, kc("KeyZ")), KEY_2: K(1, kc("KeyS")), KEY_3: K(1, kc("KeyY")), KNOB_CCW: Ms(1, 0, -1), KNOB_PRESS: K(1, kc("Digit0")), KNOB_CW: Ms(1, 0, 1) }) },
   { id: "dev", name: "Trabajo diario", icon: "code-xml", desc: "Copiar, pegar y desplazarte.",
     actions: () => ({ KEY_1: K(1, kc("KeyC")), KEY_2: K(1, kc("KeyV")), KEY_3: K(0, kc("Enter")), KNOB_CCW: Ms(0, 0, 1), KNOB_PRESS: K(0, kc("Space")), KNOB_CW: Ms(0, 0, -1) }) },
-  { id: "obs", name: "OBS por atajos", icon: "obs", desc: "Atajos configurables para escenas y micrófono.",
-    note: "Primero asigna Ctrl+Shift+F13/F14/F15 y Ctrl+M en los ajustes de atajos de OBS.",
-    actions: () => ({ KEY_1: K(3, kc("F13")), KEY_2: K(3, kc("F14")), KEY_3: K(3, kc("F15")), KNOB_CCW: M(0xEA), KNOB_PRESS: K(1, kc("KeyM")), KNOB_CW: M(0xE9) }) },
+  { id: "obs", name: "OBS por atajos", icon: "obs", desc: "Atajos para escenas y micrófono; la rueda cambia de escena.",
+    note: "Asigna Ctrl+Shift+F13/F14/F15 y Ctrl+M en los ajustes de atajos de OBS. La rueda cambia de escena por la conexión directa con OBS (Ajustes → OBS).",
+    actions: () => ({ KEY_1: K(3, kc("F13")), KEY_2: K(3, kc("F14")), KEY_3: K(3, kc("F15")), KNOB_CCW: O("prev_scene"), KNOB_PRESS: K(1, kc("KeyM")), KNOB_CW: O("next_scene") }) },
   { id: "fkeys", name: "Teclas fantasma", icon: "ghost", desc: "F13–F18 para asignarlas en otras aplicaciones.",
     note: "Son teclas poco habituales: no hacen nada por sí solas. Asígnalas a acciones en otra app. RevienDocker las envía al pulsar el botón.",
     actions: () => ({ KEY_1: F(13), KEY_2: F(14), KEY_3: F(15), KNOB_CCW: F(16), KNOB_PRESS: F(18), KNOB_CW: F(17) }) }
