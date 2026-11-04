@@ -242,8 +242,8 @@ function slotMessages(slot, a) {
 
 // ---------- Recetas de rueda ----------
 const RECIPES = [
-  { icon: "volume-2", name: "Volumen", desc: "Sube y baja el volumen del PC; pulsar silencia", ccw: M(0xEA), cw: M(0xE9), press: M(0xE2) },
-  { icon: "music", name: "Volumen Spotify", desc: "Ajusta solo Spotify en el mezclador de Windows", ccw: AV(0xEA), cw: AV(0xE9), press: AV(0xE2) },
+  { icon: "windows", name: "Windows", desc: "Sube y baja el volumen del PC; pulsar silencia", ccw: M(0xEA), cw: M(0xE9), press: M(0xE2) },
+  { icon: "spotify", name: "Volumen Spotify", desc: "Ajusta solo Spotify en el mezclador de Windows", ccw: AV(0xEA), cw: AV(0xE9), press: AV(0xE2) },
   { icon: "scroll", name: "Scroll", desc: "Desplaza cualquier página; pulsar = clic central (autoscroll)", ccw: Ms(0, 0, 1), cw: Ms(0, 0, -1), press: Ms(0, 4) },
   { icon: "zoom-in", name: "Zoom", desc: "Ctrl + rueda en navegador, Photoshop, Excel…; pulsar = 100%", ccw: Ms(1, 0, -1), cw: Ms(1, 0, 1), press: K(1, kc("Digit0")) },
   { icon: "panel-top", name: "Pestañas", desc: "Salta entre pestañas; pulsar reabre la cerrada", ccw: K(3, kc("Tab")), cw: K(1, kc("Tab")), press: K(3, kc("KeyT")) },
@@ -316,7 +316,15 @@ function refreshUI(opts = {}) {
     box.classList.toggle("inherit", isApp() && !own(k));
     const text = a ? textOf(a) : "—";
     if (k === "KNOB_CCW" || k === "KNOB_CW") renderWheelPill(k, a);
-    else $("lbl_" + k).textContent = text;
+    else {
+      const target = $("lbl_" + k);
+      const icons = { 0xB6: "wheel-previous", 0xB5: "skip-forward", 0xCD: "wheel-play-pause", 0xE2: "wheel-mute" };
+      const icon = a && (a.type === "media" || a.type === "app_volume") ? icons[a.code] : null;
+      if (icon) target.innerHTML = ic(icon, "action-symbol");
+      else target.textContent = text;
+      box.title = TARGET_NAME[k] + ": " + text + " · Pulsa para editar";
+      box.setAttribute("aria-label", box.title);
+    }
   });
 
   const a = cur(), isKnob = currentTarget.startsWith("KNOB"), inherited = isApp() && !own(currentTarget);
@@ -357,7 +365,7 @@ function refreshUI(opts = {}) {
     RECIPES.forEach(r => {
       const on = sameAction(shown("KNOB_CCW"), r.ccw) && sameAction(shown("KNOB_CW"), r.cw);
       const b = el("button", "tile" + (on ? " active" : ""));
-      b.innerHTML = ic(r.icon) + `<span>${r.name}</span>`;
+      b.innerHTML = audioIcon(r.icon) + `<span>${r.name}</span>`;
       b.title = r.desc + "\n" + mapOf(r);
       b.addEventListener("mouseenter", () => { $("recipeMap").textContent = mapOf(r); });
       b.addEventListener("click", () => {
@@ -427,17 +435,22 @@ function renderLayers() {
   bar.appendChild(add);
 }
 // Cómo se activa lo que estás editando: lo mismo en las tres pestañas, sobre el dibujo del docker.
+function audioIcon(name, cls = "") {
+  return name === "windows" ? `<img class="ic audio-windows ${cls}" src="assets/windows-classic.svg" alt="">` : ic(name, cls);
+}
 function renderWheelPill(slot, action) {
   const button = $("lbl_" + slot), a = action || EMPTY;
   let icon = a.type === "obs" ? "clapperboard" : a.type === "mouse" ? "mouse" : "keyboard", text = textOf(a);
   if ((a.type === "media" || a.type === "app_volume") && [0xE9, 0xEA].includes(a.code)) {
-    icon = a.type === "app_volume" ? "music" : "volume-2";
-    text = (a.code === 0xE9 ? "+" : "−") + "4%";
-  } else if (a.type === "mouse" && a.wheel) { text = (a.wheel > 0 ? "↑" : "↓") + (a.speed > 1 ? "×" + a.speed : ""); }
-  else if (a.type === "media") { icon = "music"; }
-  button.innerHTML = ic(icon);
-  button.appendChild(el("span", "wheel-label", text));
-  const label = TARGET_NAME[slot] + ": " + textOf(a) + " · Pulsa para grabar";
+    const source = a.type === "app_volume" ? appIcon({ name: a.target || "spotify.exe", exes: [a.target || "spotify.exe"] }) : "windows";
+    button.innerHTML = audioIcon(source, "wheel-source") + ic(a.code === 0xE9 ? "plus" : "minus", "wheel-direction");
+  } else {
+    if (a.type === "mouse" && a.wheel) text = (a.wheel > 0 ? "↑" : "↓") + (a.speed > 1 ? "×" + a.speed : "");
+    else if (a.type === "media") icon = "music";
+    button.innerHTML = ic(icon);
+    button.appendChild(el("span", "wheel-label", text));
+  }
+  const label = TARGET_NAME[slot] + ": " + (a.type === "app_volume" ? audioAppName(a.target) + " · " : a.type === "media" && [0xE9, 0xEA].includes(a.code) ? "Windows · " : "") + textOf(a) + " · Pulsa para editar";
   button.title = label; button.setAttribute("aria-label", label);
 }
 function renderCtx() {
@@ -814,9 +827,11 @@ document.querySelectorAll("[data-target]").forEach(t => {
       document.querySelectorAll(".edit-pen").forEach(p => p.classList.toggle("active", p.dataset.edit === penKey));
     }
     refreshUI({ quiet: true });
-    recStart();
+    if (["KNOB_CCW", "KNOB_CW"].includes(currentTarget)) { $("editor").hidden = false; refreshUI(); }
+    else recStart();
   });
 });
+$("btnRecord").addEventListener("click", () => { closeEditorUI(); recStart(); });
 function closeEditorUI() {
   $("editor").hidden = true;
   document.querySelectorAll("[data-target]").forEach(n => n.classList.remove("selected"));
@@ -885,6 +900,7 @@ $("btnAudioTarget").addEventListener("click", async () => {
   const names = new Set(["spotify.exe", ...(selected ? [selected] : [])]);
   for (const exe of names) select.add(new Option(audioAppName(exe), exe));
   select.value = selected || (isVolume(cur()) && cur().type === "media" ? "system" : "");
+  $("audioSelectedIcon").innerHTML = audioIcon(selected ? appIcon({name: selected, exes: [selected]}) : "windows");
   select.focus();
   try {
     const { apps } = await api("/api/audio-apps");
@@ -903,7 +919,11 @@ $("audioTargetSelect").addEventListener("change", e => {
   const target = e.target.value;
   if (!target || !["KNOB_CCW", "KNOB_CW"].includes(currentTarget)) return;
   const code = currentTarget === "KNOB_CCW" ? 0xEA : 0xE9;
-  setAction(target === "system" ? M(code) : AV(code, target));
+  if ($("audioTargetBoth").checked) {
+    for (const [slot, direction] of [["KNOB_CCW", 0xEA], ["KNOB_CW", 0xE9]])
+      layer().actions[slot] = target === "system" ? M(direction) : AV(direction, target);
+    persist(); refreshUI();
+  } else setAction(target === "system" ? M(code) : AV(code, target));
   $("btnAudioTarget").focus();
 });
 

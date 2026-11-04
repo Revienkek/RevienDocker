@@ -39,6 +39,10 @@ CIRCLE = '<circle cx="12" cy="12" r="10" />'
 PAGE = '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /> <path d="M14 2v6h6" />'
 
 CUSTOM = {
+    "wheel-previous": '<path d="M19 5v14L8 12z"/><path d="M5 5v14"/>',
+    "wheel-play-pause": '<path d="M4 5v14l9-7z"/><path d="M17 6v12M21 6v12"/>',
+    "wheel-mute": '<path d="M3 9v6h4l5 4V5L7 9z"/><path d="m16 9 5 6m0-6-5 6"/>', 
+    "windows": '<rect x="3" y="3" width="8" height="8" /><rect x="13" y="3" width="8" height="8" /><rect x="3" y="13" width="8" height="8" /><rect x="13" y="13" width="8" height="8" />',
     # --- juegos y música (las plantillas de la app) ---
     "wow": CIRCLE + ' <path d="M7.5 8.5 9.8 15.5 12 11 14.2 15.5 16.5 8.5" />',
     "spotify": CIRCLE + ' <path d="M6.8 9.7c3.6-1.1 7.6-.8 10.7 1" /> <path d="M7.6 12.8c2.9-.8 6-.5 8.6 1" /> <path d="M8.4 15.7c2.3-.6 4.6-.4 6.6.7" />',

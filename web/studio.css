@@ -480,3 +480,11 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .wheel-center { display: flex; align-items: center; justify-content: center; color: var(--muted); }
 .wheel-center .ic { width: 14px; height: 14px; }
 .rec-actions { display: flex; align-items: center; gap: 8px; }
+
+.enc-dir .wheel-source { width: 16px; height: 16px; }
+.enc-dir .wheel-direction { width: 11px; height: 11px; }
+
+.audio-windows { opacity: 1; object-fit: contain; }
+#audioSelectedIcon .ic { width: 16px; height: 16px; }
+
+.k-val .action-symbol, .knob .action-symbol { width: 19px; height: 19px; color: var(--key-text); vertical-align: middle; }

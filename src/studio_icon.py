@@ -6,7 +6,8 @@ from PIL import Image, ImageDraw, ImageOps
 
 ASSETS = Path(__file__).resolve().parent.parent / "web" / "assets"
 SOURCE = ASSETS / "Icon_definitivo.jpg"
-ICO_SIZES = [16, 24, 32, 48, 64, 128, 256]
+LOGO = ASSETS / "logo_revien.png"  # lobo azul: logo oficial de Revien (icono, bandeja y .ico)
+ICO_SIZES = [16, 20, 24, 32, 40, 48, 64, 96, 128, 256]
 
 
 def artwork() -> Image.Image:
@@ -30,8 +31,8 @@ def artwork() -> Image.Image:
 
 def render(size: int) -> Image.Image:
     """Composición cuadrada para Windows, ajustada al ancho disponible."""
-    art = artwork()
-    art.thumbnail((round(size * 0.97), round(size * 0.97)), Image.Resampling.LANCZOS)
+    art = Image.open(LOGO).convert("RGBA")
+    art.thumbnail((size, size), Image.Resampling.LANCZOS)
     canvas = Image.new("RGBA", (size, size))
     canvas.alpha_composite(art, ((size - art.width) // 2, (size - art.height) // 2))
     return canvas
@@ -47,6 +48,6 @@ if __name__ == "__main__":
     art = artwork()
     art.thumbnail((1024, 1024), Image.Resampling.LANCZOS)
     art.save(ASSETS / "brand-icon.png")
-    render(1024).save(ASSETS / "icon.png")
+    render(512).save(ASSETS / "icon.png", optimize=True)
     render(256).save(ASSETS / "icon.ico", sizes=[(s, s) for s in ICO_SIZES])
     print("OK: icon.png, icon.ico y brand-icon.png")
