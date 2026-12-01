@@ -1,111 +1,30 @@
-<h1 align="center">RevienDocker</h1>
+# RevienDocker
 
-<p align="center"><b>Tres teclas, una rueda y la acción justa en cada momento.</b></p>
+RevienDocker convierte un macropad USB de **tres teclas y una rueda** en un mando para Windows 10 y 11. Puedes, por ejemplo, girar la rueda para ajustar el volumen y pulsarla para pausar la música. Cada tecla, cada sentido de giro y la pulsación de la rueda se configuran por separado.
 
-<p align="center">
-  Versión 0.1.7 · <a href="https://github.com/Revienkek/RevienDocker/releases/latest">Descargar <code>RevienDocker.exe</code></a> · <a href="CHANGELOG.md">Historial de cambios</a> · <a href="PRODUCT.md">Producto y estilo</a> · <a href="docs/GUIA_USUARIO.md">Guía de uso</a>
-</p>
+**[Descargar RevienDocker.exe para Windows (0.1.7)](https://github.com/Revienkek/RevienDocker/releases/download/v0.1.7/RevienDocker.exe)** · [Guía de uso](docs/GUIA_USUARIO.md)
 
-![RevienDocker](docs/captura.png)
+![Ventana de RevienDocker con los tres modos y los seis controles del macropad](docs/captura.png)
 
-RevienDocker convierte un macropad de 3 teclas y 1 rueda (chip WCH CH57x) en un mando para tu PC. Lo configuras aquí; después trabaja solo.
+## Primer uso
 
-## Qué te deja hacer
+1. Conecta el macropad de tres teclas y rueda con chip WCH CH57x por USB y abre el ejecutable.
+2. Elige **Directo**, pulsa la primera tecla en el dibujo y graba una combinación que uses a menudo, por ejemplo **Ctrl+C**. Confirma con **✓ Aplicar**.
+3. Selecciona un texto, pulsa la primera tecla física y pega el texto con **Ctrl+V** para comprobar la asignación.
+4. Minimiza la ventana. RevienDocker sigue interpretando los controles desde la bandeja de Windows, junto al reloj. Los tres modos necesitan el programa en marcha.
 
-Hay tres formas de usarlo. Comparten pantalla y controles: lo que aprendes en una te sirve en las otras.
+Si aparece **Simulador**, puedes explorar la interfaz. Para usar el mando físico, abre los ajustes con la rueda dentada y pulsa el enchufe para volver a detectarlo.
 
-### Directo
-*Una tecla, una acción, en cualquier programa.*
+## ¿Qué modo me conviene?
 
-- Cada tecla escribe una letra, lanza una combinación (Ctrl+Shift+…), pausa la música o salta de canción.
-- La rueda son tres botones: giro a la izquierda, giro a la derecha y pulsar. Para el volumen, el zoom o desplazarte por una página.
-- Guarda perfiles con icono y cambia entre tres de ellos con un clic desde el lateral.
+| Modo | Cuándo usarlo | Ejemplo |
+| --- | --- | --- |
+| **Directo** | Quieres que un control haga siempre lo mismo, en cualquier ventana. | Una tecla copia, otra pega y la rueda controla el volumen. |
+| **Inteligente** | Quieres una segunda acción según la aplicación que tienes delante. Mantén Shift, Ctrl o Alt, según lo que hayas elegido, y pulsa el control. | Con el navegador delante, Shift y la rueda cambian de pestaña. Al soltar Shift, la rueda recupera su acción de Directo. |
+| **Modos** | Quieres elegir tú cuándo cambia el mando entero. Puedes preparar hasta tres configuraciones. | Activa un modo de música manteniendo **Ctrl+Shift en el teclado del PC** y pulsando la **tecla 1 del macropad**. Repite el gesto para volver a Directo. |
 
-### Inteligente
-*La misma tecla, distinta según la app que tengas delante.*
+## Estado y licencia
 
-Mantén **Shift** (o Ctrl o Alt, a tu elección) y pulsa un botón: hace lo que hayas definido para esa aplicación. Sin la tecla, hace lo de Directo.
+Revien da por terminada la fase de pruebas tras varios días de uso cotidiano con su macropad. La descarga publicada es la **0.1.7**. Puedes consultar sus [notas de versión](https://github.com/Revienkek/RevienDocker/releases/tag/v0.1.7).
 
-- En el navegador cambia de pestaña. En OBS, de escena, silencia el micro o inicia la grabación y el directo (con el WebSocket de OBS activado).
-- En Spotify sube o baja solo el volumen de Spotify, sin tocar el resto del sonido.
-
-### Modos
-*Tres configuraciones a un atajo de distancia.*
-
-Cámbialas con **Ctrl+Shift+1**, **2** o **3**; basta con que RevienDocker esté en la bandeja. Repite el atajo para volver a Directo. Un aviso en pantalla y un destello de la tecla te dicen en cuál estás.
-
-- **Plantillas listas:** Spotify, Música y volumen, WoW, Navegación, Reuniones, Edición, Trabajo diario, OBS por atajos y Teclas fantasma (F13–F18, para asignarlas en cualquier otro programa).
-- **Mis modos:** crea y guarda hasta tres propios, con nombre e icono. Usar una plantilla pone una copia: la cambias a tu gusto y la original no se toca.
-
-En los tres: teclado, multimedia y desplazamiento del ratón; cada giro de la rueda por separado; volumen general o solo el de Spotify. Desde el icono de volumen del editor de la rueda puedes elegir Windows, Spotify u otra aplicación con audio para cada giro.
-
-## Qué necesitas
-
-- Windows 10 u 11.
-- El macropad conectado por USB. Sin él, el programa funciona en modo simulador para probar la interfaz.
-- RevienDocker abierto o en la bandeja para que el motor procese los controles.
-
-## Cómo empezar
-
-1. Conecta el macropad por USB y abre **RevienDocker**.
-2. En los ajustes, pulsa el enchufe para detectar el teclado.
-3. Elige **Directo**, **Inteligente** o **Modos**. Pulsa una tecla o un sentido de la rueda en pantalla y después la tecla que quieras asignarle.
-4. Pulsa **Aplicar** para guardar los cambios en el macropad.
-
-## Ventana
-
-- La ventana tiene tamaño fijo: no se redimensiona ni se maximiza. Al abrirse aparece en la esquina inferior derecha, sobre la barra de tareas. Solo vive en la bandeja del sistema: minimizar la guarda ahí y no ocupa la barra de tareas.
-- Abajo a la derecha están minimizar, cerrar y los ajustes (rueda dentada: estado del teclado y del motor, y buscar el teclado). No hay barra de título: la ventana se mueve arrastrando cualquier zona que no sea un botón o un campo, y con clic derecho en una de esas zonas vuelve a su esquina.
-
-## Estructura del repositorio
-
-```
-src/     motor, servidor local y ventana de escritorio (Python)
-web/     interfaz (index.html, studio.css, studio.js, iconos) y sus assets
-docs/    guía de uso
-tools/   compilación del .exe y generación de iconos
-tests/   pruebas automáticas
-```
-
-## Guía completa
-
-La guía paso a paso (modo Inteligente, capas por app, OBS, recetas de rueda y problemas conocidos) está en [docs/GUIA_USUARIO.md](docs/GUIA_USUARIO.md). El producto y el estilo oficial están en [PRODUCT.md](PRODUCT.md).
-
-## Compilar el ejecutable
-
-Solo si quieres generar tu propio `.exe`:
-
-```bash
-pip install -r requirements.txt -r requirements-dev.txt
-powershell -ExecutionPolicy Bypass -File tools\build_exe.ps1
-```
-
-El resultado queda en `dist\RevienDocker.exe`.
-
-Para ejecutarlo desde el código sin compilar:
-
-```bash
-pip install -r requirements.txt
-python src/studio_app.py
-```
-
-## Datos y privacidad
-
-- Con el `.exe`, tu configuración se guarda en `%APPDATA%\RevienDocker\studio.json`. Desde el código, en `studio.json` en la raíz del repositorio.
-- El programa solo escucha en tu propio PC (`127.0.0.1`). Otras webs no pueden usarlo para pulsar teclas.
-
-## Pruebas
-
-```bash
-python -m unittest discover -s tests -t . -v
-```
-
-Las pruebas no necesitan el teclado ni OBS.
-
-## Estado
-
-La configuración de teclado y la grabación de atajos están probadas con simulador y pruebas automáticas. El formato de escritura USB es el de ch57x-keyboard-tool para este chip.
-Todas las funcionalidades descritas son 100% funcionales. Ciertos tweaks pueden ser requeridos según tu sistema.
-## Licencia
-
-Licencia MIT, ver [LICENSE](LICENSE). Los iconos de interfaz son de Lucide (licencia ISC). Los iconos de aplicaciones y marcas (WoW, Spotify, OBS, Adobe, Google, Microsoft Office y otras) son dibujos propios que las evocan, no sus logotipos oficiales; los nombres y marcas pertenecen a sus propietarios.
+El código propio se distribuye bajo la [licencia MIT](LICENSE). Los iconos de interfaz incluyen obras de [Lucide y Feather](docs/licencias/LUCIDE.txt). Para trabajar con el código, consulta la [referencia del proyecto](docs/PROYECTO.md).
