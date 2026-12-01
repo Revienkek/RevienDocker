@@ -7,3 +7,6 @@ studio.json
 node_modules/
 _originales_drive/
 .claude/
+.pytest_cache/
+.codex-attachments/
+_archivo_local/
