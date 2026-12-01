@@ -1,7 +1,14 @@
 # Historial de cambios
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones `0.x.y`: una por tanda de trabajo.
-La versión actual está en `src/version.py` y en el nombre de la etiqueta de GitHub (`v0.x.y`). Producto y estilo: [PRODUCT.md](PRODUCT.md).
+La versión actual está en `src/version.py` y en el nombre de la etiqueta de GitHub (`vX.Y.Z`). Producto y estilo: [PRODUCT.md](PRODUCT.md).
+
+## [1.0.0] · 2026-12-01 · Primera versión estable
+
+- Cierre de la fase de pruebas tras el uso diario de Revien con el macropad en Directo, Inteligente y Modos.
+- Icono del lobo azul en el ejecutable y en la bandeja.
+- Selección del volumen de Windows, Spotify u otra aplicación para cada sentido de giro de la rueda.
+- La rueda cambia de escena con la plantilla de OBS en Inteligente y con el modo OBS por atajos.
 
 ## [0.1.7] · 2026-11-03 · Rueda de volumen estable
 

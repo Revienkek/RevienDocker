@@ -1,3 +1,3 @@
-"""Versión de RevienDocker. Debe coincidir con la última entrada de CHANGELOG.md (en la raíz) y con la etiqueta de GitHub (v0.0.x)."""
+"""Versión que se muestra en la bandeja de Windows."""
 
-__version__ = "0.1.7"
+__version__ = "1.0.0"

@@ -30,6 +30,8 @@ Al soltar la tecla de activación, o cuando el control carece de un atajo para e
 
 Pulsa un giro en el dibujo y abre sus opciones. Las recetas configuran ambos giros y el clic de una vez. **Pistas**, por ejemplo, asigna anterior, siguiente y reproducir/pausar. Después puedes cambiar solo el clic o invertir el sentido de los giros.
 
+Para ajustar el volumen de una aplicación, abre las opciones de un giro y pulsa el icono de volumen. Elige Windows, Spotify u otra aplicación con audio. Configura el otro giro si quieres que ambos controlen el mismo destino.
+
 ## Si algo no responde
 
 - **El mando aparece como simulador.** Revisa la conexión USB, abre la rueda dentada y pulsa el enchufe. Comprueba que se detecta el teclado físico antes de aplicar.
